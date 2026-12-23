@@ -26,17 +26,17 @@ branches:
 jobs:
   include:
     - stage: test
-      jdk: openjdk8
+      jdk: openjdk17
       script:
         - mvn test -B -P coverage
       after_success:
         - mvn deploy --settings travis-settings.xml -DskipTests=true -B -P travis-deploy
         - bash <(curl -s https://codecov.io/bash)
     - stage: test
-      jdk: openjdk11
+      jdk: openjdk17
       script:
         - mvn test -B
     - stage: test
-      jdk: openjdk14
+      jdk: openjdk17
       script:
         - mvn test -B
