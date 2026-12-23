@@ -15,7 +15,7 @@
 # limitations under the License.
 #
 
-FROM maven:3-eclipse-temurin-17-alpine
+FROM maven:3-eclipse-temurin-17
 WORKDIR /as2-peppol
 
 # Parent POM
