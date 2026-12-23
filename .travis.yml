@@ -26,7 +26,7 @@ branches:
 jobs:
   include:
     - stage: test
-      jdk: openjdk8
+      jdk: openjdk17
       script:
         - mvn test -B -P coverage
       after_success:

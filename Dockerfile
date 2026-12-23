@@ -15,7 +15,7 @@
 # limitations under the License.
 #
 
-FROM maven:3.6-jdk-8-alpine
+FROM maven:3-eclipse-temurin-17
 WORKDIR /as2-peppol
 
 # Parent POM
@@ -27,9 +27,7 @@ COPY as2-peppol-server/src /as2-peppol/server/src
 VOLUME [ "/var/www/peppol-as2/receive", "/var/www/peppol-as2/send", "/var/www/peppol-as2/data" ]
 EXPOSE 8080
 
-RUN apk update
-RUN apk add openssl
-RUN apk add openssh
+RUN apt-get update && apt-get install -y --no-install-recommends openssl openssh-client && rm -rf /var/lib/apt/lists/*
 
 # generating self signing certificate
 # follow the [instruction](https://www.digitalocean.com/community/tutorials/openssl-essentials-working-with-ssl-certificates-private-keys-and-csrs)
